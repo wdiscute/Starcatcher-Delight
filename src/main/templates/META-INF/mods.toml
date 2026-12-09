@@ -13,7 +13,7 @@ displayName="${mod_name}"
 displayURL="http://curseforge.com/minecraft/mc-mods/starcatcher"
 logoFile = "icon.png"
 mod_authors="${mod_authors}" #optional
-description='''An addon for Farmer's Delight adding foods using Starcatcher's fishes!
+description='''An addon for Starcatcher adding foods made from its fish!
 
 Credits:
 
