@@ -2,27 +2,29 @@ package com.wdiscute.starcatcher_delight.datagen;
 
 import com.wdiscute.starcatcher_delight.StarcatcherDelight;
 import com.wdiscute.starcatcher_delight.registry.SDItems;
+import net.minecraft.client.data.models.BlockModelGenerators;
+import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.ModelProvider;
+import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.data.PackOutput;
-import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
-public class DGItemModelProvider extends ItemModelProvider
+public class DGItemModelProvider extends ModelProvider
 {
-    public DGItemModelProvider(PackOutput output, ExistingFileHelper existingFileHelper)
+    public DGItemModelProvider(PackOutput output)
     {
-        super(output, StarcatcherDelight.MOD_ID, existingFileHelper);
+        super(output, StarcatcherDelight.MOD_ID);
     }
 
     @Override
-    protected void registerModels()
+    protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels)
     {
-        SDItems.SPECIAL_FOODS.getEntries().forEach(o -> basicItem(o.get()));
-        SDItems.GENERIC_FOODS.getEntries().forEach(o -> basicItem(o.get()));
+        SDItems.SPECIAL_FOODS.getEntries().forEach(o -> itemModels.generateFlatItem(o.get(), ModelTemplates.FLAT_ITEM));
+        SDItems.GENERIC_FOODS.getEntries().forEach(o -> itemModels.generateFlatItem(o.get(), ModelTemplates.FLAT_ITEM));
 
-        SDItems.COMMON_FOODS.getEntries().forEach(o -> basicItem(o.get()));
-        SDItems.UNCOMMON_FOODS.getEntries().forEach(o -> basicItem(o.get()));
-        SDItems.RARE_FOODS.getEntries().forEach(o -> basicItem(o.get()));
-        SDItems.EPIC_FOODS.getEntries().forEach(o -> basicItem(o.get()));
-        SDItems.LEGENDARY_FOODS.getEntries().forEach(o -> basicItem(o.get()));
+        SDItems.COMMON_FOODS.getEntries().forEach(o -> itemModels.generateFlatItem(o.get(), ModelTemplates.FLAT_ITEM));
+        SDItems.UNCOMMON_FOODS.getEntries().forEach(o -> itemModels.generateFlatItem(o.get(), ModelTemplates.FLAT_ITEM));
+        SDItems.RARE_FOODS.getEntries().forEach(o -> itemModels.generateFlatItem(o.get(), ModelTemplates.FLAT_ITEM));
+        SDItems.EPIC_FOODS.getEntries().forEach(o -> itemModels.generateFlatItem(o.get(), ModelTemplates.FLAT_ITEM));
+        SDItems.LEGENDARY_FOODS.getEntries().forEach(o -> itemModels.generateFlatItem(o.get(), ModelTemplates.FLAT_ITEM));
     }
 }

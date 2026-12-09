@@ -5,21 +5,17 @@ import com.wdiscute.starcatcher_delight.registry.SDItems;
 import com.wdiscute.starcatcher_delight.registry.SDTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.tags.ItemTagsProvider;
-import net.minecraft.data.tags.TagsProvider;
-import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
-import org.jetbrains.annotations.Nullable;
-import vectorwing.farmersdelight.common.tag.CommonTags;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.ItemTags;
+import net.neoforged.neoforge.common.data.ItemTagsProvider;
 
 import java.util.concurrent.CompletableFuture;
 
 public class DGItemTagsProvider extends ItemTagsProvider
 {
-    public DGItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider,
-                              CompletableFuture<TagsProvider.TagLookup<Block>> blockTags, @Nullable ExistingFileHelper existingFileHelper)
+    public DGItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider)
     {
-        super(output, lookupProvider, blockTags, StarcatcherDelight.MOD_ID, existingFileHelper);
+        super(output, lookupProvider, StarcatcherDelight.MOD_ID);
     }
 
     @Override
@@ -27,7 +23,7 @@ public class DGItemTagsProvider extends ItemTagsProvider
     {
         //fillets
         SDItems.STARCAUGHT_FILLET.stream().forEach(o -> tag(SDTags.Items.FILET_FISHES).add(o.value()));
-        SDItems.STARCAUGHT_FILLET.stream().forEach(o -> tag(CommonTags.Items.FOODS_SAFE_RAW_FISH).add(o.value()));
+        SDItems.STARCAUGHT_FILLET.stream().forEach(o -> tag(ItemTags.create(Identifier.fromNamespaceAndPath("c", "foods/safe_raw_fish"))).add(o.value()));
 
         //food rarity tags
         SDItems.COMMON_FOODS.getEntries().forEach(o -> tag(SDTags.Items.COMMON_DISHES).add(o.value()));

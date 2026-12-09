@@ -20,7 +20,7 @@ public class FoodItem extends Item
     //special food constructor
     public FoodItem(Properties p, SDNutrition fp)
     {
-        super(p.food(fp.build()));
+        super(fp.build(p));
         this.onEat = fp.onEat;
         this.rarity = Rarity.NONE;
     }
@@ -28,7 +28,7 @@ public class FoodItem extends Item
     //generic food constructor
     public FoodItem(Properties p, SDNutrition fp, Rarity rarity)
     {
-        super(p.food(fp.build()));
+        super(fp.build(p));
         this.onEat = fp.onEat;
         this.rarity = rarity;
     }

@@ -16,10 +16,8 @@ public class MycelialEffect extends MobEffect
     }
 
     @Override
-    public boolean applyEffectTick(LivingEntity entity, int amplifier)
+    public boolean applyEffectTick(ServerLevel level, LivingEntity entity, int amplifier)
     {
-        if (!(entity.level() instanceof ServerLevel level)) return true;
-
         //random block around the entity
         RandomSource random = level.getRandom();
         BlockPos pos = entity.blockPosition().offset(random.nextInt(9) - 4, random.nextInt(4) - 2, random.nextInt(9) - 4);

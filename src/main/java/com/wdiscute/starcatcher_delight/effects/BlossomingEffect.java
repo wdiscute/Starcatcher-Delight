@@ -17,10 +17,8 @@ public class BlossomingEffect extends MobEffect
     }
 
     @Override
-    public boolean applyEffectTick(LivingEntity entity, int amplifier)
+    public boolean applyEffectTick(ServerLevel level, LivingEntity entity, int amplifier)
     {
-        if (!(entity.level() instanceof ServerLevel level)) return true;
-
         //petals
         if (entity.tickCount % 4 == 0)
             level.sendParticles(ParticleTypes.CHERRY_LEAVES, entity.getX(), entity.getY() + 1.5, entity.getZ(), 1, 0.6, 0.4, 0.6, 0);

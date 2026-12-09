@@ -1,32 +1,18 @@
 package com.wdiscute.starcatcher_delight.datagen;
 
 import com.wdiscute.starcatcher_delight.StarcatcherDelight;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.PackOutput;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.common.data.BlockTagsProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
-import java.util.concurrent.CompletableFuture;
-
 @EventBusSubscriber(modid = StarcatcherDelight.MOD_ID)
-public class DataGenerator {
-
+public class DataGenerator
+{
     @SubscribeEvent
-    public static void gatherData(GatherDataEvent event) {
-        PackOutput output = event.getGenerator().getPackOutput();
-        net.minecraft.data.DataGenerator gen = event.getGenerator();
-        ExistingFileHelper helper = event.getExistingFileHelper();
-        CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
-
-        gen.addProvider(event.includeServer(), new DGItemModelProvider(output, helper));
-        gen.addProvider(event.includeServer(), new DGSDRecipeProvider(output, lookupProvider));
-
-        BlockTagsProvider blockTagsProvider = new DGBlockTagsProvider(output, lookupProvider, helper);
-        gen.addProvider(event.includeServer(), blockTagsProvider);
-
-        gen.addProvider(event.includeServer(), new DGItemTagsProvider(output, lookupProvider, blockTagsProvider.contentsGetter(), helper));
+    public static void gatherData(GatherDataEvent.Client event)
+    {
+        event.createProvider(DGItemModelProvider::new);
+        event.createProvider(DGBlockTagsProvider::new);
+        event.createProvider(DGItemTagsProvider::new);
     }
 }

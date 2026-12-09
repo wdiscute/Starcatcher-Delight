@@ -1,14 +1,18 @@
 package com.wdiscute.starcatcher_delight.registry;
 
-import com.google.common.collect.ImmutableList;
+import com.mojang.datafixers.util.Pair;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.minecraft.world.level.ItemLike;
 
-import java.util.Optional;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Supplier;
 
 public class SDNutrition
@@ -63,7 +67,7 @@ public class SDNutrition
     public static final SDNutrition SPORE_NIGIRI = new SDNutrition()
             .nutrition(6)
             .saturation(8)
-            .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 300, 0), 1F)
+            .effect(() -> new MobEffectInstance(MobEffects.NAUSEA, 300, 0), 1F)
             .effect(() -> new MobEffectInstance(SDEffects.MYCELIAL, 1200, 0), 1F);
 
     public static final SDNutrition SWEET_BERRY_TAIYAKI = new SDNutrition()
@@ -94,7 +98,7 @@ public class SDNutrition
     public static final SDNutrition SUSPICIOUS_TAIYAKI = new SDNutrition()
             .nutrition(6)
             .saturation(7)
-            .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 200, 0), 1F);
+            .effect(() -> new MobEffectInstance(MobEffects.NAUSEA, 200, 0), 1F);
 
     public static final SDNutrition WEATHER_SOUP = new SDNutrition()
             .nutrition(14)
@@ -103,7 +107,7 @@ public class SDNutrition
             {
                 //thunderstorm for 5 minutes
                 if (l instanceof ServerLevel server)
-                    server.setWeatherParameters(0, 6000, true, true);
+                    server.getServer().setWeatherParameters(0, 6000, true, true);
                 return null;
             });
 
@@ -113,8 +117,8 @@ public class SDNutrition
     public int saturation = 1;
     public boolean canAlwaysEat = true;
     public float secondsToEat = 1.6F;
-    public Optional<ItemStack> usingConvertsTo = Optional.empty();
-    public final ImmutableList.Builder<FoodProperties.PossibleEffect> effects = ImmutableList.builder();
+    public ItemLike usingConvertsTo = null;
+    private final List<Pair<Supplier<MobEffectInstance>, Float>> effects = new ArrayList<>();
 
     public SDNutrition nutrition(int nutrition)
     {
@@ -148,18 +152,27 @@ public class SDNutrition
 
     public SDNutrition effect(Supplier<MobEffectInstance> effectIn, float probability)
     {
-        this.effects.add(new FoodProperties.PossibleEffect(effectIn, probability));
+        this.effects.add(Pair.of(effectIn, probability));
         return this;
     }
 
     public SDNutrition usingConvertsTo(ItemLike item)
     {
-        this.usingConvertsTo = Optional.of(new ItemStack(item));
+        this.usingConvertsTo = item;
         return this;
     }
 
-    public FoodProperties build()
+    public Item.Properties build(Item.Properties p)
     {
-        return new FoodProperties(this.nutrition, this.saturation, this.canAlwaysEat, this.secondsToEat, this.usingConvertsTo, this.effects.build());
+        FoodProperties food = new FoodProperties(this.nutrition, this.saturation, this.canAlwaysEat);
+
+        Consumable.Builder consumable = Consumables.defaultFood().consumeSeconds(this.secondsToEat);
+        for (Pair<Supplier<MobEffectInstance>, Float> effect : effects)
+            consumable.onConsume(new ApplyStatusEffectsConsumeEffect(effect.getFirst().get(), effect.getSecond()));
+
+        if (usingConvertsTo != null)
+            p.usingConvertsTo(usingConvertsTo.asItem());
+
+        return p.food(food, consumable.build());
     }
 }

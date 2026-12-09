@@ -4,7 +4,7 @@ import com.wdiscute.starcatcher_delight.registry.SDCreativeTab;
 import com.wdiscute.starcatcher_delight.registry.SDEffects;
 import com.wdiscute.starcatcher_delight.registry.SDItems;
 import com.wdiscute.utils.Utils;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -35,7 +35,7 @@ public class StarcatcherDelight
         //NeoForge.EVENT_BUS.register(this);
     }
 
-    public static ResourceLocation rl(String path)
+    public static Identifier rl(String path)
     {
         return Utils.rl(StarcatcherDelight.MOD_ID, path);
     }
