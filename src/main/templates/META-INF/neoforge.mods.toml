@@ -10,7 +10,7 @@ version="${mod_version}"
 displayName="${mod_name}"
 logoFile = "icon.png"
 authors="${mod_authors}"
-description='''An addon for Farmer's Delight adding foods using Starcatcher's fishes!
+description='''An addon for Starcatcher adding foods made from its fish!
 
 Credits:
 
