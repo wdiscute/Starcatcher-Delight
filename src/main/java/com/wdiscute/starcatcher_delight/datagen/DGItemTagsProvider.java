@@ -22,14 +22,14 @@ public class DGItemTagsProvider extends ItemTagsProvider
     protected void addTags(HolderLookup.Provider provider)
     {
         //fillets
-        SDItems.STARCAUGHT_FILLET.stream().forEach(o -> tag(SDTags.Items.FILET_FISHES).add(o.value()));
-        SDItems.STARCAUGHT_FILLET.stream().forEach(o -> tag(ItemTags.create(Identifier.fromNamespaceAndPath("c", "foods/safe_raw_fish"))).add(o.value()));
+        SDItems.STARCAUGHT_FILLET.stream().forEach(o -> tag(SDTags.Items.FILET_FISHES).add(o.getKey()));
+        SDItems.STARCAUGHT_FILLET.stream().forEach(o -> tag(ItemTags.create(Identifier.fromNamespaceAndPath("c", "foods/safe_raw_fish"))).add(o.getKey()));
 
         //food rarity tags
-        SDItems.COMMON_FOODS.getEntries().forEach(o -> tag(SDTags.Items.COMMON_DISHES).add(o.value()));
-        SDItems.UNCOMMON_FOODS.getEntries().forEach(o -> tag(SDTags.Items.UNCOMMON_DISHES).add(o.value()));
-        SDItems.RARE_FOODS.getEntries().forEach(o -> tag(SDTags.Items.RARE_DISHES).add(o.value()));
-        SDItems.EPIC_FOODS.getEntries().forEach(o -> tag(SDTags.Items.EPIC_DISHES).add(o.value()));
-        SDItems.LEGENDARY_FOODS.getEntries().forEach(o -> tag(SDTags.Items.LEGENDARY_DISHES).add(o.value()));
+        SDItems.COMMON_FOODS.getEntries().forEach(o -> tag(SDTags.Items.COMMON_DISHES).add(o.getKey()));
+        SDItems.UNCOMMON_FOODS.getEntries().forEach(o -> tag(SDTags.Items.UNCOMMON_DISHES).add(o.getKey()));
+        SDItems.RARE_FOODS.getEntries().forEach(o -> tag(SDTags.Items.RARE_DISHES).add(o.getKey()));
+        SDItems.EPIC_FOODS.getEntries().forEach(o -> tag(SDTags.Items.EPIC_DISHES).add(o.getKey()));
+        SDItems.LEGENDARY_FOODS.getEntries().forEach(o -> tag(SDTags.Items.LEGENDARY_DISHES).add(o.getKey()));
     }
 }
