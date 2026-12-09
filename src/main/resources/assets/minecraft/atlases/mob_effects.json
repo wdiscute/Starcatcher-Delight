@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {
+      "type": "single",
+      "resource": "starcatcher_delight:item/blossom_toast",
+      "sprite": "starcatcher_delight:blossoming"
+    },
+    {
+      "type": "single",
+      "resource": "starcatcher_delight:item/cactifish_stew",
+      "sprite": "starcatcher_delight:prickly"
+    },
+    {
+      "type": "single",
+      "resource": "starcatcher_delight:item/sludge_stew",
+      "sprite": "starcatcher_delight:iron_gut"
+    },
+    {
+      "type": "single",
+      "resource": "starcatcher_delight:item/grilled_shroomfish",
+      "sprite": "starcatcher_delight:mycelial"
+    }
+  ]
+}

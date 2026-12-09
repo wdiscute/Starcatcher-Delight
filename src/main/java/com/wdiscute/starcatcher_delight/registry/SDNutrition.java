@@ -3,8 +3,7 @@ package com.wdiscute.starcatcher_delight.registry;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
@@ -34,7 +33,8 @@ public class SDNutrition
                         e.hurt(e.damageSources().thorns(e), 1.0F);
                         return null;
                     }
-            );
+            )
+            .effect(() -> new MobEffectInstance(SDEffects.PRICKLY, 6000, 0), 1F);
 
     public static final SDNutrition MAGMA_FISH_BALLS = new SDNutrition()
             .nutrition(12)
@@ -43,15 +43,13 @@ public class SDNutrition
 
     public static final SDNutrition BLOSSOM_TOAST = new SDNutrition()
             .nutrition(10)
-            .saturation(14);
-    //TODO custom effect for spawning blossom particles during effect to everyone around (use custom item like cactifish stew)
-    //.effect(new MobEffectInstance(MobEffects.BLOSSOM0, 6000, 0), 1F)
-    ;
+            .saturation(14)
+            .effect(() -> new MobEffectInstance(SDEffects.BLOSSOMING, 6000, 0), 1F);
 
     public static final SDNutrition SLUDGE_STEW = new SDNutrition()
             .nutrition(12)
             .saturation(20)
-            .effect(() -> new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 6000, 0), 1F);
+            .effect(() -> new MobEffectInstance(SDEffects.IRON_GUT, 6000, 0), 1F);
 
     public static final SDNutrition STEAMED_REDSCALED_TUNA = new SDNutrition()
             .nutrition(10)
@@ -59,11 +57,14 @@ public class SDNutrition
 
     public static final SDNutrition GRILLED_SHROOMFISH = new SDNutrition()
             .nutrition(16)
-            .saturation(20);
+            .saturation(20)
+            .effect(() -> new MobEffectInstance(SDEffects.MYCELIAL, 6000, 0), 1F);
 
     public static final SDNutrition SPORE_NIGIRI = new SDNutrition()
             .nutrition(6)
-            .saturation(8);
+            .saturation(8)
+            .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 300, 0), 1F)
+            .effect(() -> new MobEffectInstance(SDEffects.MYCELIAL, 1200, 0), 1F);
 
     public static final SDNutrition SWEET_BERRY_TAIYAKI = new SDNutrition()
             .nutrition(6)
@@ -100,12 +101,9 @@ public class SDNutrition
             .saturation(14)
             .onEat((s, l, e) ->
             {
-                if (l.getRandom().nextFloat() > 0.75f)
-                {
-                    LightningBolt bolt = new LightningBolt(EntityType.LIGHTNING_BOLT, l);
-                    bolt.setPos(e.getX(), e.getY(), e.getZ());
-                    l.addFreshEntity(bolt);
-                }
+                //thunderstorm for 5 minutes
+                if (l instanceof ServerLevel server)
+                    server.setWeatherParameters(0, 6000, true, true);
                 return null;
             });
 
