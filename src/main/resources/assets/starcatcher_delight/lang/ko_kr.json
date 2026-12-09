@@ -1,7 +1,16 @@
 {
-    "creativetab.starcatcher_delight.starcatcher_delight": "스타캐쳐스 딜라이트",
-    "creativetab.starcatcher_delight.starcatcher_delight.special": "희귀 음식",
-    "creativetab.starcatcher_delight.starcatcher_delight.generic": "필렛 음식",
+    "itemGroup.starcatcher_delight.starcatcher_delight": "스타캐쳐스 딜라이트",
+    "section.starcatcher_delight.special": "희귀 음식",
+    "section.starcatcher_delight.generic": "필렛 음식",
+
+    "effect.starcatcher_delight.blossoming": "만개",
+    "effect.starcatcher_delight.prickly": "뾰족함",
+    "effect.starcatcher_delight.iron_gut": "강철 위장",
+    "effect.starcatcher_delight.mycelial": "균사체",
+    "effect.starcatcher_delight.blossoming.description": "벚꽃잎을 흩날리며 주변 동물들의 상처를 천천히 치유한다.",
+    "effect.starcatcher_delight.prickly.description": "당신을 공격하는 대상이 찔리게 됩니다.",
+    "effect.starcatcher_delight.iron_gut.description": "독과 허기에 면역을 부여합니다.",
+    "effect.starcatcher_delight.mycelial.description": "버섯이 당신 주위의 균사체에서 자라납니다.",
 
     "tooltip.starcatcher.common": "일반",
     "tooltip.starcatcher.uncommon": "희귀",
@@ -307,5 +316,5 @@
     "item.starcatcher_delight.fish_and_chips_legendary": "피시 앤 칩스",
     "tooltip.starcatcher_delight.fish_and_chips_legendary.0": "튀김옷을 입힌 생선 필레를 완벽하게 튀겨냈다.",
     "tooltip.starcatcher_delight.fish_and_chips_legendary.1": "바삭한 감자튀김이 곁들여져 기적 같은 조합을 이룬다.",
-    "tooltip.starcatcher_delight.fish_and_chips_legendary.2": "마지막 감자튀김까지 접시를 싹싹 긁어먹게 될 것이다."
+    "tooltip.starcatcher_delight.fish_and_chips_legendary.2": "마지막 감자튀김까지 접시를 싹싹 긁어먹게 될거다."
 }
