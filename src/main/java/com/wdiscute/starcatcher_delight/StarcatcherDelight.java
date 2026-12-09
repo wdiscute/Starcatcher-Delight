@@ -1,6 +1,7 @@
 package com.wdiscute.starcatcher_delight;
 
 import com.wdiscute.starcatcher_delight.registry.SDCreativeTab;
+import com.wdiscute.starcatcher_delight.registry.SDEffects;
 import com.wdiscute.starcatcher_delight.registry.SDItems;
 import com.wdiscute.utils.Utils;
 import net.minecraft.resources.ResourceLocation;
@@ -28,6 +29,8 @@ public class StarcatcherDelight
         SDItems.EPIC_FOODS.register(modEventBus);
         SDItems.LEGENDARY_FOODS.register(modEventBus);
 
+        //effects
+        SDEffects.EFFECTS.register(modEventBus);
 
         SDCreativeTab.register(modEventBus);
 

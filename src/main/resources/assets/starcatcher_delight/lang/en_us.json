@@ -3,6 +3,15 @@
   "section.starcatcher_delight.special" : "Unique Dishes",
   "section.starcatcher_delight.generic" : "Fillet Dishes",
 
+  "effect.starcatcher_delight.blossoming": "Blossoming",
+  "effect.starcatcher_delight.prickly": "Prickly",
+  "effect.starcatcher_delight.iron_gut": "Iron Gut",
+  "effect.starcatcher_delight.mycelial": "Mycelial",
+  "effect.starcatcher_delight.blossoming.description": "Sheds cherry petals and slowly heals nearby animals.",
+  "effect.starcatcher_delight.prickly.description": "Attackers get pricked when they hit you.",
+  "effect.starcatcher_delight.iron_gut.description": "Grants immunity to poison and hunger.",
+  "effect.starcatcher_delight.mycelial.description": "Mushrooms sprout on mycelium around you.",
+
   "tooltip.starcatcher.common" : "Common",
   "tooltip.starcatcher.uncommon" : "Uncommon",
   "tooltip.starcatcher.rare" : "Rare",
