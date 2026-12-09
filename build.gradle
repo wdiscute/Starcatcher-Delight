@@ -72,7 +72,7 @@ dependencies {
     compileOnly("maven.modrinth:fancytabsections:6.2-NEOFORGE-26.2")
 
     //wdUtils
-    compileOnly("com.wdiscute:wdUtils:2.0.2-NEOFORGE-26.2")
+    compileOnly("com.wdiscute:wdUtils:3.0-NEOFORGE-26.2")
 
     //architectury, only needed at runtime for farm & charm
     //compileOnly("maven.modrinth:architectury-api:20.2.19+neoforge")

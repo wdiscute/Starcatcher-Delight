@@ -4,11 +4,14 @@ loaderVersion="${loader_version_range}"
 
 license="${mod_license}"
 
+issueTrackerURL="https://github.com/wdiscute/Starcatcher-Delight/issues"
+
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
-logoFile = "icon.png"
+modUrl="https://cloudywd.dev/mods/starcatchers-delight/"
+iconFile="icon.png"
 authors="${mod_authors}"
 description='''An addon for Farmer's Delight adding foods using Starcatcher's fishes!
 
