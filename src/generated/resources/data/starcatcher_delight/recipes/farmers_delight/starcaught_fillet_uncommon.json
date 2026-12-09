@@ -2,7 +2,7 @@
   "type": "farmersdelight:cutting",
   "ingredients": [
     {
-      "tag": "starcatcher:common_starcaught_fishes"
+      "tag": "starcatcher:uncommon_starcaught_fishes"
     }
   ],
   "result": [
